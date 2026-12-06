@@ -1778,7 +1778,7 @@ function elementti(){
   el.preload = 'auto';
   el.playsInline = true;
   el.volume = aaniTaso;
-  el.addEventListener('ended', () => { S.soi = false; paivitaNapit(); });
+  el.addEventListener('ended', () => { S.soi = false; paivitaNapit(); vaihda(1); });
   el.addEventListener('play',  () => mediaTila('playing'));
   el.addEventListener('pause', () => mediaTila('paused'));
   return el;
@@ -1830,8 +1830,8 @@ function mediaTiedot(b){
     play: () => { if (el) el.play().then(() => { S.soi = true; paivitaNapit(); })
                                    .catch(() => {}); },
     pause: () => { if (el){ el.pause(); S.soi = false; paivitaNapit(); } },
-    previoustrack: () => siirry(-1),
-    nexttrack: () => siirry(1)
+    previoustrack: () => vaihda(-1),
+    nexttrack: () => vaihda(1)
   };
   for (const nimi in k){
     try { navigator.mediaSession.setActionHandler(nimi, k[nimi]); }
@@ -1846,15 +1846,39 @@ function mediaTila(tila){
 
 /* Edellinen ja seuraava täytetty paikka. Lukitusnäytön napit tarvitsevat
    tämän, ja samaa käytetään kun raita loppuu. */
-function siirry(suunta){
+function seuraavaPaikka(suunta){
   const taytetyt = [];
   for (let i = 0; i < BIISIT.length; i++)
     if (BIISIT[i] && BIISIT[i].nimi) taytetyt.push(i);
-  if (!taytetyt.length) return;
+  if (!taytetyt.length) return -1;
   const nyt = taytetyt.indexOf(S.valittu);
   const seur = nyt < 0 ? 0
     : (nyt + suunta + taytetyt.length) % taytetyt.length;
-  valitse(taytetyt[seur]);
+  return taytetyt[seur];
+}
+
+function siirry(suunta){
+  const n = seuraavaPaikka(suunta);
+  if (n >= 0) valitse(n);
+}
+
+/* Ruutu pimeänä mekanismi ohitetaan. Levynvaihto etenee piirtokellolla ja
+   odottaa lisäksi äänikontekstia, ja kumpikin on silloin pysähdyksissä -
+   ilman tätä biisi ei vaihtuisi lainkaan eikä lukitusnäytön nappi tekisi
+   mitään. Kone näyttää oikean paikan heti kun ruutu palaa. */
+function jatkaHeti(suunta){
+  const n = seuraavaPaikka(suunta);
+  if (n < 0) return;
+  vaihtoKaynnissa = false; vaihtoAlku = -1; vaihtoAanet = 0; S.vaihto = -1;
+  S.valittu = n;
+  vaihtoValmis();
+}
+
+/* Yksi reitti biisistä toiseen: mekanismi kun kone on näkyvissä, suora
+   vaihto kun ei. */
+function vaihda(suunta){
+  if (document.hidden) jatkaHeti(suunta);
+  else siirry(suunta);
 }
 
 /* ====================  valot tiedostosta  =============================== */
