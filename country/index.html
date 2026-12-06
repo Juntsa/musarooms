@@ -622,13 +622,19 @@ function paivitaTasot(dt){
 
 var viimeksiLukittu = null;
 
+/* Automaattisen liu'un aikana ääni on jo vaihdettu, joten neula ei saa
+   vaihtaa sitä uudelleen matkan varrella eikä perille tullessaan. */
+var ohitaTarttuma = false;
+
 function viritaTaajuuteen(t, kayttajaKaansi){
   var K = kaistaNyt();
   taajuus = Math.max(K.min, Math.min(K.max, t));
   var l = lahin(taajuus);
   var lukossa = l.asema && l.ero < TARTTUMA;
 
-  if (lukossa && l.asema !== soiva){
+  if (ohitaTarttuma){
+    /* neula seuraa perässä, ääni on jo oikea */
+  } else if (lukossa && l.asema !== soiva){
     aloita(l.asema);
   } else if (!lukossa && soiva){
     lopeta();
@@ -647,7 +653,8 @@ function aloita(asema){
   soiva = asema;
   viimeksiLukittu = asema;
   el.src = asema.aani;
-  el.load();
+  el.load();          /* nollaa readyStaten heti: ilman tätä play() osuu
+                         vielä edellisen raidan tilaan eikä mitään ala */
   haeValot(asema.aani);
   mediaTiedot(asema);
   var aloitaSoitto = function (){
@@ -664,9 +671,13 @@ function lopeta(){
   paivitaTeksti();
 }
 
-/* Raita loppui: neula liukuu seuraavalle asemalle itsestään. Oikeassa
-   radiossa asema jatkaa; tässä jokainen asema on yksi biisi, joten
-   jatkaminen tarkoittaa seuraavaa asemaa. */
+/* Raita loppui: seuraava asema alkaa heti, ja neula liukuu sinne perässä.
+   Oikeassa radiossa asema jatkaa; tässä jokainen asema on yksi biisi, joten
+   jatkaminen tarkoittaa seuraavaa asemaa.
+
+   Ääni vaihdetaan tässä eikä liu'un päässä, koska liuku etenee piirtokellolla.
+   Taustavälilehdessä ja ruudun ollessa pimeänä piirto pysähtyy, ja silloin
+   soitto jäi ennen kokonaan seisomaan biisin loputtua. */
 var liuku = null;
 el.addEventListener('ended', function (){
   soi = false;
@@ -674,7 +685,8 @@ el.addEventListener('ended', function (){
   if (!lista.length) return;
   var i = lista.indexOf(soiva);
   var seur = lista[(i + 1 + lista.length) % lista.length];
-  liuku = { mista: taajuus, minne: seur.taajuus, t: 0 };
+  aloita(seur);
+  liuku = { mista: taajuus, minne: seur.taajuus, t: 0, oma: true };
 });
 
 function paivitaTeksti(){
@@ -725,26 +737,10 @@ function mediaTiedot(a){
 }
 el.addEventListener('play', function (){ mediaTila('playing'); });
 el.addEventListener('pause', function (){ mediaTila('paused'); });
+el.addEventListener('playing', function (){ soi = true; paivitaTeksti(); });
 function mediaTila(t){
   if (!('mediaSession' in navigator)) return;
   try { navigator.mediaSession.playbackState = t; } catch (e){}
-}
-
-/* Hyppy asemasta toiseen ilman kääntämistä: kuulokkeiden napit ja
-   näppäimistön nuolet. */
-function hyppaa(suunta){
-  var lista = asemat();
-  if (!lista.length) return;
-  var nyt = soiva || viimeksiLukittu;
-  var i = nyt ? lista.indexOf(nyt) : -1;
-  if (i < 0){
-    /* Ei aiempaa asemaa: otetaan lähin siitä mihin neula jäi. */
-    i = lista.indexOf(lahin(taajuus).asema);
-    if (i < 0) i = 0;
-    else i -= suunta;        // jotta seuraava askel osuu lähimpään
-  }
-  var seur = lista[(i + suunta + lista.length) % lista.length];
-  liuku = { mista: taajuus, minne: seur.taajuus, t: 0 };
 }
 
 /* ==================================================================
@@ -1090,7 +1086,8 @@ function naapuriAsema(suunta){
 function hyppaa(suunta){
   var a = naapuriAsema(suunta);
   if (!a) return;
-  liuku = { mista: taajuus, minne: a.taajuus, t: 0 };
+  aloita(a);
+  liuku = { mista: taajuus, minne: a.taajuus, t: 0, oma: true };
 }
 
 (function kytkeKuljetus(){
@@ -1157,7 +1154,9 @@ function askel(nyt){
     var p = Math.min(1, liuku.t);
     /* pehmeä alku ja loppu, jotta neula ei nyi */
     var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    ohitaTarttuma = !!liuku.oma;
     viritaTaajuuteen(liuku.mista + (liuku.minne - liuku.mista) * e, false);
+    ohitaTarttuma = false;
     if (p >= 1) liuku = null;
   }
 
