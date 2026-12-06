@@ -286,6 +286,15 @@ h1 span{color:var(--amber)}
   --hehku:radial-gradient(130% 95% at 50% 100%,#ff2fd0 0%,#5a1a86 42%,#070512 100%);
 }
 /* lentolaukun luukuissa on omat valonsa, ne eivät kaipaa suodinta */
+.hupi{
+  /* Musta pariovi ja neonkyltti, Juntsan kuvasta. Sisuskuvaa ei ole:
+     hehku on baarin neonia, sama kuin laskurin sisällä. */
+  --kehys:#7a3c10;
+  --vas:url("luukut/hupilaskuri-vasen.jpg");
+  --oik:url("luukut/hupilaskuri-oikea.jpg");
+  --hehku:radial-gradient(130% 95% at 50% 100%,#ffc857 0%,#ff4fa8 40%,#150a16 100%);
+}
+.hupi .luukku::after{display:none}   /* messinkivetimet ovat kuvassa */
 
 /* ---- vielä suljettu huone --------------------------------------------- */
 .huone.kiinni{cursor:default}
@@ -572,6 +581,24 @@ footer a{color:#8a7a66}
         <div class="luukut"><span class="luukku vasen"></span><span class="luukku oikea"></span></div>
       </a>
       <p class="ohje">Tell me the occasion and the story &mdash; you get a fixed price before paying<span class="fi">Kerro tilaisuus ja tarina &mdash; saat kiinte&auml;n hinnan ennen maksua</span></p>
+    </div>
+
+    <!-- Hupilaskuri on ainoa ovi jonka takana ei ole musiikkia: se on
+         baari-illan kululaskuri ja K-18. Juntsan linjaus 6.12.: ovi on
+         aulan viimeinen, Tilaushuoneenkin jälkeen, eikä Mansikkakylä-oven
+         vieressä. Ei data-soitin-attribuuttia: tämä ei ole soitinhuone,
+         joten ovi on tavallinen linkki ja ikäkysely tulee laskurin omalla
+         sivulla. -->
+    <div class="ovi">
+      <a class="huone hupi" href="hupilaskuri/">
+        <div class="sisus">
+          <b>Hupilaskuri</b>
+          <span>What did the night cost<br>and was it worth it</span>
+          <span class="fi">Hupilaskuri &middot; Mit&auml; ilta maksoi &middot; ja kannattiko se</span>
+        </div>
+        <div class="luukut"><span class="luukku vasen"></span><span class="luukku oikea"></span></div>
+      </a>
+      <p class="ohje">Adults only, 18+ &mdash; the calculator is in Finnish<span class="fi">Vain t&auml;ysi-ik&auml;isille &mdash; ovella kysyt&auml;&auml;n ik&auml;</span></p>
     </div>
 
   </div>
