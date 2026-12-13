@@ -244,7 +244,7 @@ h1{
       "@id": "https://musarooms.com/techno/#soittolista",
       "name": "Techno Booth",
       "url": "https://musarooms.com/techno/",
-      "numTracks": 13,
+      "numTracks": 14,
       "byArtist": {
         "@id": "https://musarooms.com/#kjwhispers"
       },
@@ -307,6 +307,17 @@ h1{
         {
           "@type": "MusicRecording",
           "position": 6,
+          "name": "Skyborn CN",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "KJWhispers"
+          },
+          "description": "gym",
+          "duration": "PT3M18S"
+        },
+        {
+          "@type": "MusicRecording",
+          "position": 7,
           "name": "Summer Time Hard EN",
           "byArtist": {
             "@type": "MusicGroup",
@@ -316,7 +327,7 @@ h1{
         },
         {
           "@type": "MusicRecording",
-          "position": 7,
+          "position": 8,
           "name": "The Silence Driving Techno",
           "byArtist": {
             "@type": "MusicGroup",
@@ -327,7 +338,7 @@ h1{
         },
         {
           "@type": "MusicRecording",
-          "position": 8,
+          "position": 9,
           "name": "The Star of Every Happy Day Techno CN En Mix",
           "byArtist": {
             "@type": "MusicGroup",
@@ -338,7 +349,7 @@ h1{
         },
         {
           "@type": "MusicRecording",
-          "position": 9,
+          "position": 10,
           "name": "This is it",
           "byArtist": {
             "@type": "MusicGroup",
@@ -349,7 +360,7 @@ h1{
         },
         {
           "@type": "MusicRecording",
-          "position": 10,
+          "position": 11,
           "name": "This is it",
           "byArtist": {
             "@type": "MusicGroup",
@@ -360,7 +371,7 @@ h1{
         },
         {
           "@type": "MusicRecording",
-          "position": 11,
+          "position": 12,
           "name": "This Is It En + Cn",
           "byArtist": {
             "@type": "MusicGroup",
@@ -371,7 +382,7 @@ h1{
         },
         {
           "@type": "MusicRecording",
-          "position": 12,
+          "position": 13,
           "name": "天使之战",
           "byArtist": {
             "@type": "MusicGroup",
@@ -382,7 +393,7 @@ h1{
         },
         {
           "@type": "MusicRecording",
-          "position": 13,
+          "position": 14,
           "name": "高粱之火 - HK Elokuvallinen",
           "byArtist": {
             "@type": "MusicGroup",
@@ -1217,7 +1228,7 @@ window.addEventListener('resize', paivitaHaivy);
   piirraLista();
   paivitaNapit();
   if (location.protocol === 'file:') return;
-  fetch('kokoelma.json?v=50f03413', { cache: 'no-cache' })
+  fetch('kokoelma.json?v=e4bd536d', { cache: 'no-cache' })
     .then(function (r){ return r.ok ? r.json() : null; })
     .then(function (d){
       if (!d || !Array.isArray(d.raidat)) return;
