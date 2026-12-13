@@ -228,7 +228,7 @@ h1{
       "@id": "https://musarooms.com/house/#soittolista",
       "name": "House Edition",
       "url": "https://musarooms.com/house/",
-      "numTracks": 22,
+      "numTracks": 16,
       "byArtist": {
         "@id": "https://musarooms.com/#kjwhispers"
       },
@@ -272,7 +272,7 @@ h1{
             "@type": "MusicGroup",
             "name": "KJWhispers"
           },
-          "duration": "PT3M1S"
+          "duration": "PT3M2S"
         },
         {
           "@type": "MusicRecording",
@@ -318,28 +318,6 @@ h1{
         {
           "@type": "MusicRecording",
           "position": 9,
-          "name": "I Am Home I Find You",
-          "byArtist": {
-            "@type": "MusicGroup",
-            "name": "KJWhispers"
-          },
-          "description": "Vol 2",
-          "duration": "PT3M18S"
-        },
-        {
-          "@type": "MusicRecording",
-          "position": 10,
-          "name": "I am home I find you",
-          "byArtist": {
-            "@type": "MusicGroup",
-            "name": "KJWhispers"
-          },
-          "description": "Vol 3",
-          "duration": "PT4M28S"
-        },
-        {
-          "@type": "MusicRecording",
-          "position": 11,
           "name": "Inside My Soul",
           "byArtist": {
             "@type": "MusicGroup",
@@ -349,18 +327,7 @@ h1{
         },
         {
           "@type": "MusicRecording",
-          "position": 12,
-          "name": "Key In The River",
-          "byArtist": {
-            "@type": "MusicGroup",
-            "name": "KJWhispers"
-          },
-          "description": "Vol 1",
-          "duration": "PT3M50S"
-        },
-        {
-          "@type": "MusicRecording",
-          "position": 13,
+          "position": 10,
           "name": "Rain in the river",
           "byArtist": {
             "@type": "MusicGroup",
@@ -370,28 +337,7 @@ h1{
         },
         {
           "@type": "MusicRecording",
-          "position": 14,
-          "name": "Skyborn CN",
-          "byArtist": {
-            "@type": "MusicGroup",
-            "name": "KJWhispers"
-          },
-          "description": "gym",
-          "duration": "PT3M18S"
-        },
-        {
-          "@type": "MusicRecording",
-          "position": 15,
-          "name": "Summer In Your Eyes",
-          "byArtist": {
-            "@type": "MusicGroup",
-            "name": "KJWhispers"
-          },
-          "duration": "PT3M50S"
-        },
-        {
-          "@type": "MusicRecording",
-          "position": 16,
+          "position": 11,
           "name": "Summer time",
           "byArtist": {
             "@type": "MusicGroup",
@@ -401,7 +347,7 @@ h1{
         },
         {
           "@type": "MusicRecording",
-          "position": 17,
+          "position": 12,
           "name": "Summer Time EN + CN Mix",
           "byArtist": {
             "@type": "MusicGroup",
@@ -411,7 +357,7 @@ h1{
         },
         {
           "@type": "MusicRecording",
-          "position": 18,
+          "position": 13,
           "name": "The Flower of The Rocky Lake",
           "byArtist": {
             "@type": "MusicGroup",
@@ -421,17 +367,17 @@ h1{
         },
         {
           "@type": "MusicRecording",
-          "position": 19,
+          "position": 14,
           "name": "The Light of Your Eyes",
           "byArtist": {
             "@type": "MusicGroup",
             "name": "KJWhispers"
           },
-          "duration": "PT2M49S"
+          "duration": "PT2M50S"
         },
         {
           "@type": "MusicRecording",
-          "position": 20,
+          "position": 15,
           "name": "The Shelter",
           "byArtist": {
             "@type": "MusicGroup",
@@ -442,17 +388,7 @@ h1{
         },
         {
           "@type": "MusicRecording",
-          "position": 21,
-          "name": "VOL 3 - The Weigh Station",
-          "byArtist": {
-            "@type": "MusicGroup",
-            "name": "KJWhispers"
-          },
-          "duration": "PT4M7S"
-        },
-        {
-          "@type": "MusicRecording",
-          "position": 22,
+          "position": 16,
           "name": "Warm Like The Sea House",
           "byArtist": {
             "@type": "MusicGroup",
@@ -967,7 +903,7 @@ requestAnimationFrame(askel);
 (function haeKokoelma(){
   piirraLista();
   if (location.protocol === 'file:') return;
-  fetch('kokoelma.json?v=2a9a4868', { cache: 'no-cache' })
+  fetch('kokoelma.json?v=cb7a3894', { cache: 'no-cache' })
     .then(function (r){ return r.ok ? r.json() : null; })
     .then(function (d){
       if (!d || !Array.isArray(d.raidat)) return;
